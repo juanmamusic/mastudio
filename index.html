@@ -928,7 +928,7 @@ strong.hl{ font-weight:600; }
 .tl-node.is-hot .tl-icon{ color:#fff; border-color:var(--indigo-bright); background:linear-gradient(rgba(94,106,210,0.28), rgba(94,106,210,0.28)), var(--bg-raised); box-shadow:0 0 0 8px rgba(130,143,255,0.12), 0 0 26px 6px rgba(130,143,255,0.45); }
 .tl-node.is-hot .tl-tag{ color:var(--indigo-bright); text-shadow:0 0 14px rgba(130,143,255,0.8); }
 .tl-dot{
-  position:absolute; left:0; top:0; z-index:2; width:11px; height:11px; margin:-5.5px 0 0 -5.5px; border-radius:50%;
+  position:absolute; left:0; top:0; z-index:0; width:11px; height:11px; margin:-5.5px 0 0 -5.5px; border-radius:50%;
   background:var(--indigo-bright); opacity:0; pointer-events:none;
   box-shadow:0 0 0 4px rgba(130,143,255,0.22), 0 0 16px 3px rgba(130,143,255,0.85);
 }
@@ -1161,15 +1161,15 @@ strong.hl{ font-weight:600; }
           <div class="exp-video-wrap exp-carousel" id="btlCarousel" aria-roledescription="carousel">
             <span class="exp-badge" data-i18n="experiences.btlBadge">Touch activations</span>
               <figure class="exp-slide is-active" data-label-brand="Walmart">
-                <video data-src="assets/experiences/walmart-ruleta.mp4" data-poster="assets/experiences/walmart-ruleta-poster.webp" muted loop playsinline preload="none" aria-label="Walmart prize wheel activation demo"></video>
+                <video data-src="assets/experiences/walmart-ruleta.mp4" data-poster="assets/experiences/walmart-ruleta-poster.webp" muted playsinline preload="none" aria-label="Walmart prize wheel activation demo"></video>
                 <figcaption><b>Walmart</b> · <span data-i18n="experiences.btlRuleta">Prize wheel</span></figcaption>
               </figure>
               <figure class="exp-slide" data-label-brand="Walmart">
-                <video data-src="assets/experiences/walmart-sobres.mp4" data-poster="assets/experiences/walmart-sobres-poster.webp" muted loop playsinline preload="none" aria-label="Walmart surprise envelopes activation demo"></video>
+                <video data-src="assets/experiences/walmart-sobres.mp4" data-poster="assets/experiences/walmart-sobres-poster.webp" muted playsinline preload="none" aria-label="Walmart surprise envelopes activation demo"></video>
                 <figcaption><b>Walmart</b> · <span data-i18n="experiences.btlSobres">Surprise envelopes</span></figcaption>
               </figure>
               <figure class="exp-slide" data-label-brand="Paiz">
-                <video data-src="assets/experiences/paiz-tragamonedas.mp4" data-poster="assets/experiences/paiz-tragamonedas-poster.webp" muted loop playsinline preload="none" aria-label="Paiz slot machine activation demo"></video>
+                <video data-src="assets/experiences/paiz-tragamonedas.mp4" data-poster="assets/experiences/paiz-tragamonedas-poster.webp" muted playsinline preload="none" aria-label="Paiz slot machine activation demo"></video>
                 <figcaption><b>Paiz</b> · <span data-i18n="experiences.btlTraga">Slot machine</span></figcaption>
               </figure>
             <div class="exp-car-ui">
@@ -2142,8 +2142,6 @@ strong.hl{ font-weight:600; }
     const io = new IntersectionObserver(entries => {
       entries.forEach(({ target: v, isIntersecting }) => {
         if (isIntersecting) {
-          const slide = v.closest('.exp-slide');
-          if (slide && !slide.classList.contains('is-active')) return;
           load(v);
           if (!REDUCED_MOTION) v.play().catch(() => {});
         } else if (!v.paused) {
@@ -2151,7 +2149,7 @@ strong.hl{ font-weight:600; }
         }
       });
     }, { rootMargin: '200px 0px', threshold: 0.01 });
-    videos.forEach(v => io.observe(v));
+    videos.forEach(v => { if (!v.closest('.exp-slide')) io.observe(v); });
   })();
 
   // =====================================================
@@ -2374,44 +2372,65 @@ void main(){
   })();
 
   // =====================================================
-  // R. CARRUSEL WALMART / PAIZ — un juego a la vez, avanza solo
+  // R. CARRUSEL WALMART / PAIZ — cada juego se ve completo (tap → premio)
+  // y al terminar pasa al siguiente. Precarga el próximo y se recupera si se traba.
   // =====================================================
   (function(){
     const root = document.getElementById('btlCarousel');
     if (!root) return;
     const slides = Array.from(root.querySelectorAll('.exp-slide'));
+    const vids = slides.map(s => s.querySelector('video'));
     const countEl = root.querySelector('.exp-car-count b');
-    let idx = 0, timer = 0, inView = false, hover = false;
+    let idx = 0, inView = false, hover = false, lastT = -1, stuck = 0, fallback = 0;
+    const ensure = (v, eager) => {
+      if (!v) return;
+      if (!v.poster) v.poster = v.dataset.poster;
+      if (!v.getAttribute('src')) { v.preload = eager ? 'auto' : 'metadata'; v.src = v.dataset.src; v.load(); }
+    };
+    function play(v, restart){
+      if (!v || REDUCED_MOTION) return;
+      ensure(v, true);
+      if (restart) { try { v.currentTime = 0; } catch (e) {} }
+      const p = v.play(); if (p && p.catch) p.catch(() => {});
+      lastT = -1; stuck = 0;
+      clearTimeout(fallback);                       // por si "ended" nunca llega
+      fallback = setTimeout(() => { if (inView && !hover) show(idx + 1); }, ((v.duration || 16) + 4) * 1000);
+    }
     function show(n){
-      const prev = slides[idx];
+      const prevV = vids[idx];
       idx = (n + slides.length) % slides.length;
-      const cur = slides[idx];
-      if (prev !== cur) { prev.classList.remove('is-active'); const pv = prev.querySelector('video'); if (pv) pv.pause(); }
-      cur.classList.add('is-active');
+      slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+      if (prevV && prevV !== vids[idx]) prevV.pause();
       countEl.textContent = String(idx + 1).padStart(2, '0');
-      const v = cur.querySelector('video');
-      if (v && inView) {
-        if (!v.getAttribute('src')) { v.poster = v.dataset.poster; v.src = v.dataset.src; v.load(); }
-        v.currentTime = 0;
-        if (!REDUCED_MOTION) v.play().catch(() => {});
-      }
-      schedule();
+      if (inView) play(vids[idx], true);
     }
-    function schedule(){
-      clearTimeout(timer);
-      if (inView && !hover && !REDUCED_MOTION) timer = setTimeout(() => show(idx + 1), 7000);
-    }
+    vids.forEach((v, i) => {
+      v.addEventListener('ended', () => {
+        if (i !== idx) return;
+        if (hover || !inView) play(v, true);       // con el cursor encima repite el mismo juego
+        else show(idx + 1);
+      });
+      v.addEventListener('playing', () => ensure(vids[(i + 1) % vids.length], false));   // precarga el siguiente
+    });
+    // Vigilante: si el video activo no avanza en ~3 s, se recarga y vuelve a reproducir
+    setInterval(() => {
+      const v = vids[idx];
+      if (!inView || !v || REDUCED_MOTION || document.hidden) return;
+      if (v.ended) return;
+      if (v.currentTime === lastT) {
+        if (++stuck >= 3) { stuck = 0; const t = v.currentTime; v.load(); try { v.currentTime = t; } catch (e) {} v.play().catch(() => {}); }
+      } else { stuck = 0; lastT = v.currentTime; }
+    }, 1000);
     root.querySelectorAll('.exp-car-btn').forEach(b => b.addEventListener('click', () => show(idx + Number(b.dataset.dir))));
-    root.addEventListener('pointerenter', () => { hover = true; clearTimeout(timer); });
-    root.addEventListener('pointerleave', () => { hover = false; schedule(); });
-    // Precarga los posters de los otros juegos para que el cambio sea inmediato
+    root.addEventListener('pointerenter', () => { hover = true; });
+    root.addEventListener('pointerleave', () => { hover = false; });
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(es => {
-        inView = es[0].isIntersecting;
-        if (inView) slides.forEach(s => { const v = s.querySelector('video'); if (v && !v.poster) v.poster = v.dataset.poster; });
-        schedule();
+        const was = inView; inView = es[0].isIntersecting;
+        if (inView) { vids.forEach(v => { if (!v.poster) v.poster = v.dataset.poster; }); if (!was) play(vids[idx], false); }
+        else { vids[idx].pause(); clearTimeout(fallback); }
       }, { threshold: 0.25 }).observe(root);
-    }
+    } else { inView = true; play(vids[0], true); }
   })();
 
   // =====================================================
