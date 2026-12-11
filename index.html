@@ -946,6 +946,16 @@ strong.hl{ font-weight:600; }
   .tl-body p{ font-size:0.85rem; }
 }
 @media (prefers-reduced-motion: reduce){ .tl-dot{ display:none; } }
+
+/* Hero simplificado: una idea, una acción */
+.dv-copy h1{ font-size:clamp(2.4rem, 6vw, 5rem); line-height:1.02; letter-spacing:-0.045em; margin-bottom:2rem; }
+.dv-copy .hero-ctas{ margin-bottom:2.2rem; }
+.dv-copy .hero-stats{ border-top:0; padding-top:0; gap:0; flex-wrap:wrap; max-width:none; }
+.dv-copy .hero-stat{ display:inline-flex; align-items:baseline; gap:0.4rem; }
+.dv-copy .hero-stat + .hero-stat::before{ content:'·'; margin:0 0.9rem; color:rgba(247,248,248,0.3); }
+.dv-copy .hero-stat b{ font-size:0.85rem !important; font-weight:600; color:#fff; }
+.dv-copy .hero-stat span{ font-size:0.68rem !important; letter-spacing:0.06em; color:rgba(247,248,248,0.5); }
+@media (max-width:575.98px){ .dv-copy .hero-stat + .hero-stat::before{ margin:0 0.5rem; } .dv-copy .hero-stats{ row-gap:0.4rem; } }
 </style>
 </head>
 <body>
@@ -1023,12 +1033,10 @@ strong.hl{ font-weight:600; }
 
     <div class="dv-copy" id="dvCopyA">
       <div class="container-xl-custom">
-        <span class="eyebrow hero-role" data-i18n="hero.eyebrow">Senior Product Designer · UX/UI · Design Systems · AI-Assisted Prototyping</span>
-        <h1 data-i18n="hero.title">Your product doesn't have a design problem. It has a <em>system</em> quietly costing you money.</h1>
-        <p class="lead-text" data-i18n="hero.lead">I find the exact point where your product's complexity is costing you adoption, sales, or team speed.</p>
+        <span class="eyebrow hero-role" data-i18n="hero.eyebrow">Senior Product Designer · Design Systems · AI Prototyping</span>
+        <h1 data-i18n="hero.title">I make <em>complex</em> products simple.</h1>
         <div class="hero-ctas">
           <a href="https://calendar.app.google/GWivwZbos5j8QxMU7" target="_blank" rel="noopener" class="btn-cta"><svg class="bi" aria-hidden="true"><use href="#i-calendar-check"/></svg> <span data-i18n="hero.ctaPrimary">Book a call</span></a>
-          <a href="#portafolio" class="btn-ghost-dark" data-i18n="hero.ctaSecondary">See case studies</a>
           <a href="assets/Juan_Monroy_Senior_Product_Designer_CV.pdf" target="_blank" rel="noopener" class="btn-ghost-dark"><svg class="bi" aria-hidden="true"><use href="#i-cloud-download"/></svg> <span data-i18n="hero.ctaResume">Download résumé</span></a>
         </div>
         <div class="hero-stats">
@@ -1639,8 +1647,8 @@ strong.hl{ font-weight:600; }
       "portfolio.c2role": "Senior UX/UI Designer · Ago 2025 – Feb 2026 · Contrato vía Quasar Solutions",
       "portfolio.c3role": "UX Designer · 2024 – 2025 · Tiempo completo",
       "cta.availability": "Disponible para puestos remotos de tiempo completo como Product Designer y para proyectos selectos con clientes.",
-      "hero.eyebrow": "Senior Product Designer · UX/UI · Sistemas de diseño · Prototipado con IA",
-      "hero.title": 'Tu producto no tiene un problema de diseño. Tiene un <em>sistema</em> que te está costando dinero en silencio.',
+      "hero.eyebrow": "Senior Product Designer · Sistemas de diseño · Prototipos con IA",
+      "hero.title": "Hago simples los productos <em>complejos</em>.",
       "hero.finalA": "De lo <em>complejo</em>",
       "hero.finalB": "a lo simple.",
       "hero.lead": "Encuentro el punto exacto donde la complejidad de tu producto te está costando adopción, ventas o velocidad de equipo.",
@@ -1787,8 +1795,8 @@ strong.hl{ font-weight:600; }
       "portfolio.c2role": "Senior UX/UI Designer · Aug 2025 – Feb 2026 · Contract via Quasar Solutions",
       "portfolio.c3role": "UX Designer · 2024 – 2025 · Full-time",
       "cta.availability": "Open to full-time remote Product Designer roles and select client projects.",
-      "hero.eyebrow": "Senior Product Designer · UX/UI · Design Systems · AI-Assisted Prototyping",
-      "hero.title": 'Your product doesn\'t have a design problem. It has a <em>system</em> quietly costing you money.',
+      "hero.eyebrow": "Senior Product Designer · Design Systems · AI Prototyping",
+      "hero.title": "I make <em>complex</em> products simple.",
       "hero.finalA": "From <em>complex</em>",
       "hero.finalB": "to simple.",
       "hero.lead": "I find the exact point where your product's complexity is costing you adoption, sales, or team speed.",
