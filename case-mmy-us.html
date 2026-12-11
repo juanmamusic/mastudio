@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">MMY US case study | Juan Monroy, Senior Product Designer</title>
+<meta id="pageDescription" name="description" content="A modern, responsive website for MMY US, a company specializing in sustainable modular construction. The site had to establish a strong digital presence and explain its building solutions to potential clients and investors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090A; --bg-raised:#0C0D10;
+  --surface:rgba(255,255,255,0.035); --border:rgba(255,255,255,0.09); --border-strong:rgba(255,255,255,0.18);
+  --text:#F7F8F8; --text-soft:rgba(247,248,248,0.66); --text-faint:rgba(247,248,248,0.42);
+  --indigo:#5E6AD2; --indigo-bright:#828FFF; --indigo-wash:rgba(94,106,210,0.10);
+  --font:'Inter', system-ui, sans-serif; --mono:'JetBrains Mono', monospace;
+  --radius-lg:18px; --radius-md:12px;
+}
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{ margin:0; font-family:var(--font); background:var(--bg); color:var(--text); line-height:1.65; -webkit-font-smoothing:antialiased; }
+a{ color:inherit; text-decoration:none; }
+h1,h2,h3{ letter-spacing:-0.025em; font-weight:600; margin:0; }
+p{ margin:0; }
+.wrap{ max-width:1080px; margin:0 auto; padding:0 1.5rem; }
+.narrow{ max-width:760px; }
+.top{ position:sticky; top:0; z-index:10; background:rgba(8,9,10,0.8); backdrop-filter:blur(14px); border-bottom:1px solid var(--border); }
+.top .wrap{ display:flex; align-items:center; justify-content:space-between; height:64px; gap:1rem; }
+.back{ font-size:0.9rem; color:var(--text-soft); display:inline-flex; gap:0.5rem; align-items:center; }
+.back:hover{ color:var(--text); }
+.top-right{ display:flex; align-items:center; gap:0.75rem; }
+.lang-switch{ display:inline-flex; border:1px solid var(--border-strong); border-radius:999px; padding:2px; }
+.lang-switch button{ background:none; border:0; color:var(--text-soft); font:500 0.75rem var(--mono); padding:0.3rem 0.65rem; border-radius:999px; cursor:pointer; min-height:30px; }
+.lang-switch button[aria-pressed="true"]{ background:var(--indigo); color:#fff; }
+.btn{ display:inline-flex; align-items:center; gap:0.5rem; padding:0.7rem 1.15rem; border-radius:999px; font-weight:500; font-size:0.92rem; border:1px solid var(--border-strong); color:var(--text); transition:background .2s, border-color .2s; }
+.btn:hover{ background:rgba(255,255,255,0.06); }
+.btn-primary{ background:var(--indigo); border-color:var(--indigo); color:#fff; }
+.btn-primary:hover{ background:#6d78e0; }
+.eyebrow{ font-family:var(--mono); font-size:0.76rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--indigo-bright); font-weight:500; }
+.hero{ padding:5rem 0 3rem; }
+.hero h1{ font-size:clamp(2rem, 4.4vw, 3.3rem); line-height:1.1; margin:0.9rem 0 1.2rem; max-width:22ch; }
+.hero .lead{ font-size:1.15rem; color:var(--text-soft); max-width:62ch; }
+.meta{ display:grid; grid-template-columns:repeat(auto-fit, minmax(170px,1fr)); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:var(--radius-md); overflow:hidden; margin-top:2.5rem; }
+.meta div{ background:var(--bg-raised); padding:1rem 1.1rem; }
+.meta dt{ font-family:var(--mono); font-size:0.68rem; letter-spacing:0.06em; text-transform:uppercase; color:var(--text-faint); margin-bottom:0.3rem; }
+.meta dd{ margin:0; font-size:0.95rem; }
+.cover{ margin:2.5rem 0 0; border-radius:var(--radius-lg); overflow:hidden; border:1px solid var(--border); }
+.cover img{ display:block; width:100%; height:auto; }
+.stats{ display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:1rem; margin:3rem 0 0; }
+.stat{ border:1px solid var(--border); border-radius:var(--radius-md); padding:1.3rem; background:var(--surface); }
+.stat b{ display:block; font-size:2rem; letter-spacing:-0.03em; font-weight:600; }
+.stat span{ color:var(--text-soft); font-size:0.9rem; }
+section.block{ padding:3.5rem 0; border-top:1px solid var(--border); }
+section.block h2{ font-size:clamp(1.4rem, 2.6vw, 1.9rem); margin:0.6rem 0 1rem; }
+section.block p{ color:var(--text-soft); font-size:1.05rem; }
+section.block p + p{ margin-top:1rem; }
+.steps{ list-style:none; padding:0; margin:1.5rem 0 0; display:grid; gap:1rem; }
+.steps li{ border:1px solid var(--border); border-radius:var(--radius-md); padding:1.2rem 1.3rem; background:var(--surface); }
+.steps h3{ font-size:1.05rem; margin-bottom:0.35rem; }
+.steps p{ font-size:0.98rem !important; }
+.steps .n{ font-family:var(--mono); font-size:0.72rem; color:var(--indigo-bright); letter-spacing:0.06em; }
+.gallery{ display:grid; grid-template-columns:repeat(2, 1fr); gap:1.25rem; margin-top:1.5rem; }
+@media (max-width:720px){ .gallery{ grid-template-columns:1fr; } }
+figure{ margin:0; }
+.gallery img{ width:100%; height:auto; display:block; border-radius:var(--radius-md); border:1px solid var(--border); }
+figcaption{ font-size:0.85rem; color:var(--text-faint); margin-top:0.55rem; }
+.ds-row{ display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.5rem; }
+.cta{ text-align:center; padding:4.5rem 0 5rem; border-top:1px solid var(--border); }
+.cta h2{ font-size:clamp(1.5rem, 3vw, 2.1rem); }
+.cta p{ color:var(--text-soft); margin:0.8rem auto 1.8rem; max-width:52ch; }
+.cta .row{ display:flex; justify-content:center; flex-wrap:wrap; gap:0.75rem; }
+footer{ border-top:1px solid var(--border); padding:1.5rem 0; color:var(--text-faint); font-size:0.82rem; }
+.skip{ position:absolute; left:-9999px; }
+.skip:focus{ left:1rem; top:1rem; background:#fff; color:#000; padding:0.5rem 0.8rem; z-index:20; }
+:focus-visible{ outline:2px solid var(--indigo-bright); outline-offset:3px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#content" data-i18n="skip">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="back" href="index.html#portafolio" data-i18n="back">← Juan Monroy · All work</a>
+    <div class="top-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="es" aria-pressed="false">ES</button>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+      </div>
+      <a class="btn" href="assets/Juan_Monroy_Senior_Product_Designer_CV.pdf" target="_blank" rel="noopener" data-i18n="resume">Résumé</a>
+    </div>
+  </div>
+</header>
+
+<main id="content">
+  <div class="wrap">
+    <section class="hero">
+      <span class="eyebrow" data-i18n="eyebrow">Case study · 06 · MMY US</span>
+      <h1 data-i18n="title">Making modular construction easy to understand</h1>
+      <p class="lead" data-i18n="lead">A modern, responsive website for MMY US, a company specializing in sustainable modular construction. The site had to establish a strong digital presence and explain its building solutions to potential clients and investors.</p>
+
+      <dl class="meta">
+        <div><dt data-i18n="m.0">Role</dt><dd>UX/UI &amp; Web Designer</dd></div>
+        <div><dt data-i18n="m.1">Client</dt><dd data-i18n="m.1v">MMY US, United States</dd></div>
+        <div><dt data-i18n="m.2">Type</dt><dd data-i18n="m.2v">Company website, real estate</dd></div>
+        <div><dt data-i18n="m.3">Tools</dt><dd>Figma, Photoshop, Illustrator</dd></div>
+        <div><dt data-i18n="m.4">Live site</dt><dd><a href="https://www.mmyus.com/" target="_blank" rel="noopener" style="color:var(--indigo-bright)">mmyus.com</a></dd></div>
+      </dl>
+
+      <figure class="cover">
+        <img src="assets/mmy-1-full.webp" width="1267" height="948" alt="MMY US: website sections on desktop" fetchpriority="high">
+      </figure>
+    </section>
+  </div>
+
+  <div class="wrap narrow">
+    <section class="block">
+      <span class="eyebrow" data-i18n="bg.eyebrow">Background</span>
+      <h2 data-i18n="bg.title">The brief</h2>
+      <p data-i18n="bg.p0">Modular construction is a complex subject for most buyers and investors. The website had to communicate how MMY US builds, why it is sustainable and what the company has already delivered.</p>
+    </section>
+
+    <section class="block">
+      <span class="eyebrow" data-i18n="do.eyebrow">What I did</span>
+      <h2 data-i18n="do.title">How I approached it</h2>
+      <ol class="steps">
+        <li><span class="n">01</span><h3 data-i18n="do.1t">Content structure</h3><p data-i18n="do.1p">I structured key sections to show the modular construction process, sustainability benefits, completed projects and company information.</p></li>
+        <li><span class="n">02</span><h3 data-i18n="do.2t">Visual system</h3><p data-i18n="do.2p">High-fidelity interfaces and a cohesive visual system focused on clarity, usability and modern aesthetics.</p></li>
+        <li><span class="n">03</span><h3 data-i18n="do.3t">Hierarchy and navigation</h3><p data-i18n="do.3p">Visual hierarchy, intuitive navigation, typography, imagery and interactive elements.</p></li>
+        <li><span class="n">04</span><h3 data-i18n="do.4t">Desktop and mobile</h3><p data-i18n="do.4p">Responsive layouts for a seamless experience across desktop and mobile devices.</p></li>
+      </ol>
+    </section>
+
+    <section class="block">
+      <span class="eyebrow" data-i18n="rs.eyebrow">Result</span>
+      <p data-i18n="rs.p">A clean, modern and responsive website that strengthens MMY US's digital identity, simplifies complex construction information and gives people an intuitive way to explore the company's services and projects.</p>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="block">
+      <span class="eyebrow" data-i18n="sc.eyebrow">Screens</span>
+      <h2 data-i18n="sc.title">The design</h2>
+      <div class="gallery">
+        <figure><img src="assets/mmy-2-full.webp" width="1267" height="948" loading="lazy" alt="MMY US: home page"><figcaption data-i18n="sc.1">Home page: the promise, the factories and the first LEED Platinum home.</figcaption></figure>
+        <figure><img src="assets/mmy-3-full.webp" width="1267" height="948" loading="lazy" alt="MMY US: process section"><figcaption data-i18n="sc.2">The six-step process and how each module is built.</figcaption></figure>
+        <figure><img src="assets/mmy-4-full.webp" width="1267" height="948" loading="lazy" alt="MMY US: benefits section"><figcaption data-i18n="sc.3">Why modular: the numbers and the benefits.</figcaption></figure>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2 data-i18n="cta.title">Looking for a Senior Product Designer?</h2>
+      <p data-i18n="cta.p">I'm open to full-time remote Product Designer roles and select client projects.</p>
+      <div class="row">
+        <a class="btn btn-primary" href="assets/Juan_Monroy_Senior_Product_Designer_CV.pdf" target="_blank" rel="noopener" data-i18n="cta.resume">Download résumé</a>
+        <a class="btn" href="mailto:juanmanuelmonroy@gmail.com">juanmanuelmonroy@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/jmadigital" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> Juan Manuel Monroy Gómez</div></footer>
+
+<script>
+const I18N = {
+  es: {
+    "skip": "Saltar al contenido",
+    "back": "← Juan Monroy · Todo el trabajo",
+    "resume": "CV",
+    "eyebrow": "Caso de estudio · 06 · MMY US",
+    "title": "Hacer fácil de entender la construcción modular",
+    "lead": "Un sitio web moderno y responsive para MMY US, una empresa especializada en construcción modular sostenible. El sitio tenía que dar a la empresa una presencia digital fuerte y explicar sus soluciones a posibles clientes e inversionistas.",
+    "m.0": "Rol",
+    "m.1": "Cliente",
+    "m.1v": "MMY US, Estados Unidos",
+    "m.2": "Tipo",
+    "m.2v": "Sitio corporativo, bienes raíces",
+    "m.3": "Herramientas",
+    "m.4": "Sitio en línea",
+    "bg.eyebrow": "Contexto",
+    "bg.title": "El reto",
+    "bg.p0": "La construcción modular es un tema complejo para la mayoría de compradores e inversionistas. El sitio tenía que comunicar cómo construye MMY US, por qué es sostenible y lo que la empresa ya ha entregado.",
+    "do.eyebrow": "Lo que hice",
+    "do.title": "Cómo lo trabajé",
+    "do.1t": "Estructura del contenido",
+    "do.1p": "Estructuré las secciones clave para mostrar el proceso de construcción modular, los beneficios de sostenibilidad, los proyectos terminados y la información de la empresa.",
+    "do.2t": "Sistema visual",
+    "do.2p": "Interfaces de alta fidelidad y un sistema visual coherente, enfocado en claridad, usabilidad y una estética moderna.",
+    "do.3t": "Jerarquía y navegación",
+    "do.3p": "Jerarquía visual, navegación intuitiva, tipografía, imágenes y elementos interactivos.",
+    "do.4t": "Escritorio y móvil",
+    "do.4p": "Layouts responsive para una experiencia fluida en escritorio y móvil.",
+    "rs.eyebrow": "Resultado",
+    "rs.p": "Un sitio limpio, moderno y responsive que fortalece la identidad digital de MMY US, simplifica información compleja de construcción y le da a la gente una forma intuitiva de explorar los servicios y proyectos de la empresa.",
+    "sc.eyebrow": "Pantallas",
+    "sc.title": "El diseño",
+    "sc.1": "Inicio: la propuesta, las fábricas y la primera casa LEED Platinum.",
+    "sc.2": "El proceso de seis pasos y cómo se construye cada módulo.",
+    "sc.3": "Por qué modular: las cifras y los beneficios.",
+    "cta.title": "¿Buscas un Senior Product Designer?",
+    "cta.p": "Estoy disponible para puestos remotos de tiempo completo como Product Designer y para proyectos selectos con clientes.",
+    "cta.resume": "Descargar CV",
+    "metaTitle": "Caso MMY US | Juan Monroy, Senior Product Designer"
+  }
+};
+const EN = {};
+document.querySelectorAll('[data-i18n]').forEach(el => { EN[el.getAttribute('data-i18n')] = el.innerHTML; });
+EN.metaTitle = document.title;
+I18N.en = EN;
+function applyLang(lang){
+  const d = I18N[lang] || EN;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (d[k] !== undefined) el.innerHTML = d[k]; });
+  document.title = d.metaTitle;
+  document.documentElement.lang = lang;
+  document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  try{ localStorage.setItem('jm-site-lang', lang); }catch(e){}
+}
+document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+let saved = 'en'; try{ saved = localStorage.getItem('jm-site-lang') || 'en'; }catch(e){}
+if (saved !== 'en') applyLang(saved);
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
