@@ -496,6 +496,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .exp-car-btn:hover{ background:rgba(94,106,210,0.55); border-color:rgba(130,143,255,0.6); }
 .exp-car-btn:focus-visible{ outline:2px solid var(--indigo-bright); outline-offset:2px; }
 .case-ds-row{ margin-top:0.85rem; }
+.case-ds-row .case-ds-btn + .case-ds-btn{ margin-left:0.4rem; margin-top:0.4rem; }
 .case-ds-btn{
   display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--font-mono); font-size:0.72rem;
   color:var(--indigo-bright); background:none; border:1px solid var(--border); border-radius:6px;
@@ -1083,6 +1084,7 @@ strong.hl{ font-weight:600; }
             <p class="case-body-text" data-i18n="portfolio.c1desc">AIMS360 was losing adoption because its desktop interface couldn't grow with the business. I redesigned the system end to end and laid the groundwork for a web ERP now used by 2,500 stores, without losing users who'd spent years running the previous version.</p>
             <div class="case-meta"><span>Figma</span><span>Claude Code</span><span>Design System</span></div>
             <div class="case-ds-row">
+              <a href="case-aims360.html" class="case-ds-btn"><svg class="bi" aria-hidden="true"><use href="#i-box-arrow-up-right"/></svg> <span data-i18n="portfolio.c1caseBtn">Read the case study</span></a>
               <button type="button" class="case-ds-btn" id="openDesignSystem"><svg class="bi" aria-hidden="true"><use href="#i-box-arrow-up-right"/></svg> <span data-i18n="portfolio.c1dsBtn">View the design system</span></button>
               <p style="margin:0.5rem 0 0; font-size:0.78rem; color:var(--text-faint);" data-i18n="portfolio.c1dsNote">Built token-by-token with the engineering team, so design and code never drift apart.</p>
             </div>
@@ -1556,6 +1558,7 @@ strong.hl{ font-weight:600; }
       "nav.process": "Proceso",
       "nav.cta": "Agendar llamada",
       "nav.resume": "CV",
+      "portfolio.c1caseBtn": "Ver el caso completo",
       "hero.ctaResume": "Descargar CV",
       "hero.stat4": "PROYECTOS DE MOTION",
       "portfolio.c1role": "Senior UX/UI Designer · 2024 – Presente · Contrato",
@@ -1691,6 +1694,7 @@ strong.hl{ font-weight:600; }
       "nav.process": "Process",
       "nav.cta": "Book a call",
       "nav.resume": "Résumé",
+      "portfolio.c1caseBtn": "Read the case study",
       "hero.ctaResume": "Download résumé",
       "hero.stat4": "MOTION PROJECTS",
       "portfolio.c1role": "Senior UX/UI Designer · 2024 – Present · Contract",
