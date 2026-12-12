@@ -495,8 +495,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .exp-car-btn:hover{ background:rgba(94,106,210,0.55); border-color:rgba(130,143,255,0.6); }
 .exp-car-btn:focus-visible{ outline:2px solid var(--indigo-bright); outline-offset:2px; }
-.case-ds-row{ margin-top:0.85rem; }
-.case-ds-row .case-ds-btn + .case-ds-btn{ margin-left:0.4rem; margin-top:0.4rem; }
+.case-ds-row{ margin-top:0.85rem; display:flex; flex-wrap:nowrap; gap:0.4rem; }
+.case-ds-row .case-ds-btn{ white-space:nowrap; }
+.case-body h3{ flex:1; margin-bottom:1rem; }
 .case-ds-btn{
   display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--font-mono); font-size:0.72rem;
   color:var(--indigo-bright); background:none; border:1px solid var(--border); border-radius:6px;
@@ -836,7 +837,7 @@ html.lenis, html.lenis body{ height:auto; }
 
 .dv-copy{
   position:absolute; inset:0; z-index:3; display:flex; align-items:center; justify-content:center;
-  padding-top:var(--nav-h, 68px); text-align:center; will-change:opacity, transform;
+  padding-top:var(--nav-h, 68px); padding-bottom:16vh; padding-bottom:16svh; text-align:center; will-change:opacity, transform;
 }
 .dv-copy .container-xl-custom{ max-width:920px; }
 .dv-copy h1{
@@ -938,10 +939,11 @@ strong.hl{ font-weight:600; }
 }
 @media (min-width:992px){
   .tl-track{ flex-direction:row; align-items:flex-start; }
-  .tl-line{ left:23px; right:calc(20% - 23px); top:23px; bottom:auto; width:auto; height:1px; }
+  .tl-line{ left:10%; right:10%; top:23px; bottom:auto; width:auto; height:1px; }
   .tl-line span{ height:100%; width:0; transition:width 1.4s cubic-bezier(.2,.7,.2,1); }
   .tl.is-visible .tl-line span{ width:100%; }
-  .tl-node{ flex:1 1 0; flex-direction:column; gap:0; padding:0 0.9rem 0 0; transform:translateY(16px); }
+  .tl-node{ flex:1 1 0; flex-direction:column; align-items:center; text-align:center; gap:0; padding:0 0.9rem; transform:translateY(16px); }
+  .tl-body p{ margin:0 auto; }
   .tl-body{ padding-top:1.2rem; }
   .tl-body p{ font-size:0.85rem; }
 }
@@ -958,9 +960,8 @@ strong.hl{ font-weight:600; }
 @media (max-width:575.98px){ .dv-copy .hero-stat + .hero-stat::before{ margin:0 0.5rem; } .dv-copy .hero-stats{ row-gap:0.4rem; } }
 
 .dv-final-b{ display:flex; flex-direction:column; align-items:center; gap:1.4rem; }
-.dv-final-sub{ margin:0; font-size:clamp(1.5rem, 3.2vw, 2.6rem); font-weight:600; letter-spacing:-0.03em; color:rgba(247,248,248,0.9); line-height:1.1; }
-.dv-final-cta{ pointer-events:none; letter-spacing:normal; font-size:1rem; line-height:1.2; text-shadow:none; }
-.dv-final-b.is-on .dv-final-cta{ pointer-events:auto; }
+.dv-final-sub{ margin:0; font-size:clamp(2.1rem, 4.8vw, 4.2rem); font-weight:600; letter-spacing:-0.03em; color:rgba(247,248,248,0.9); line-height:1.1; }
+.dv-copy-b .dv-final-a{ font-size:clamp(2rem, 4.4vw, 3.8rem); }
 </style>
 </head>
 <body>
@@ -1056,7 +1057,6 @@ strong.hl{ font-weight:600; }
       <p class="dv-final dv-final-a" id="dvFinalA" data-i18n="hero.finalA">This is <em>clarity.</em></p>
       <div class="dv-final dv-final-b" id="dvFinalB">
         <p class="dv-final-sub" data-i18n="hero.finalB">Let's build yours.</p>
-        <a href="https://calendar.app.google/GWivwZbos5j8QxMU7" target="_blank" rel="noopener" class="btn-cta dv-final-cta" tabindex="-1"><svg class="bi" aria-hidden="true"><use href="#i-calendar-check"/></svg> <span data-i18n="hero.ctaPrimary">Book a call</span></a>
       </div>
     </div>
 
@@ -1070,7 +1070,9 @@ strong.hl{ font-weight:600; }
 <!-- =====================================================
      PORTAFOLIO / CASOS DE ÉXITO
 ===================================================== -->
-<section class="section-pad" id="portafolio">
+<section class="section-pad blob-field portfolio-section" id="portafolio">
+  <div class="blob blob-indigo" style="width:820px; height:600px; top:20%; left:50%; transform:translateX(-50%); opacity:0.85;"></div>
+  <div class="blob blob-indigo" style="width:520px; height:420px; bottom:2%; left:12%; opacity:0.35;"></div>
   <div class="container-xl-custom">
     <div class="section-head mx-auto reveal">
       <span class="eyebrow" data-i18n="portfolio.eyebrow">Portfolio</span>
@@ -1097,12 +1099,10 @@ strong.hl{ font-weight:600; }
             <span class="case-tag" data-i18n="portfolio.c1tag">Fashion ERP · SaaS</span>
             <span class="case-role" data-i18n="portfolio.c1role">Senior Product Designer · 2024 – Present · Contract via Vanguard X</span>
             <h3 style="font-size:1.05rem;" data-i18n="portfolio.c1title">From native desktop app to a web ERP used by 2,500 stores</h3>
-            <p class="case-body-text" data-i18n="portfolio.c1desc">AIMS360 was losing adoption because its desktop interface couldn't grow with the business. I redesigned the system end to end and laid the groundwork for a web ERP now used by 2,500 stores, without losing users who'd spent years running the previous version.</p>
             <div class="case-meta"><span>Figma</span><span>Claude Code</span><span>Design System</span></div>
             <div class="case-ds-row">
               <a href="case-aims360.html" class="case-ds-btn"><svg class="bi" aria-hidden="true"><use href="#i-box-arrow-up-right"/></svg> <span data-i18n="portfolio.c1caseBtn">Read the case study</span></a>
-              <button type="button" class="case-ds-btn" id="openDesignSystem"><svg class="bi" aria-hidden="true"><use href="#i-box-arrow-up-right"/></svg> <span data-i18n="portfolio.c1dsBtn">View the design system</span></button>
-              <p style="margin:0.5rem 0 0; font-size:0.78rem; color:var(--text-faint);" data-i18n="portfolio.c1dsNote">Built token-by-token with the engineering team, so design and code never drift apart.</p>
+              <button type="button" class="case-ds-btn" id="openDesignSystem"><svg class="bi" aria-hidden="true"><use href="#i-box-arrow-up-right"/></svg> <span data-i18n="portfolio.c1dsBtn">View DS</span></button>
             </div>
           </div>
         </div>
@@ -1124,7 +1124,6 @@ strong.hl{ font-weight:600; }
             <span class="case-tag" data-i18n="portfolio.c2tag">Real estate · Web &amp; Mobile</span>
             <span class="case-role" data-i18n="portfolio.c2role">Senior UX/UI Designer · Aug 2025 – Feb 2026 · Contract via Quasar Solutions</span>
             <h3 style="font-size:1.05rem;" data-i18n="portfolio.c2title">One flow for buyers, agents and vendors</h3>
-            <p class="case-body-text" data-i18n="portfolio.c2desc">Buyers, agents and vendors were operating on different logic inside the same real estate platform, creating friction at every transaction. I designed a single end-to-end flow that respects the emotional urgency of buying a home without sacrificing agent and vendor operations.</p>
             <div class="case-meta"><span>Figma</span><span>Jira</span><span>Miro</span></div>
             <div class="case-ds-row"><a href="case-mosaik.html" class="case-ds-btn"><svg class="bi" aria-hidden="true"><use href="#i-box-arrow-up-right"/></svg> <span data-i18n="portfolio.c1caseBtn">Read the case study</span></a></div>
           </div>
@@ -1147,7 +1146,6 @@ strong.hl{ font-weight:600; }
             <span class="case-tag" data-i18n="portfolio.c3tag">Fintech · Website navigation</span>
             <span class="case-role" data-i18n="portfolio.c3role">UX Designer · 2024 – 2025 · Full-time</span>
             <h3 style="font-size:1.05rem;" data-i18n="portfolio.c3title">A clearer way into a bank's products</h3>
-            <p class="case-body-text" data-i18n="portfolio.c3desc">A UX/UI proposal to restructure navigation on Banco Industrial's website, built on the existing site and refined in review sessions with more than 20 people each.</p>
             <div class="case-meta"><span>Figma</span><span>Jira</span><span>Miro</span></div>
             <div class="case-ds-row"><a href="case-banco-industrial.html" class="case-ds-btn"><svg class="bi" aria-hidden="true"><use href="#i-box-arrow-up-right"/></svg> <span data-i18n="portfolio.c1caseBtn">Read the case study</span></a></div>
           </div>
@@ -1171,7 +1169,6 @@ strong.hl{ font-weight:600; }
             <span class="case-tag" data-i18n="portfolio.c4tag">Banking · Mobile app</span>
             <span class="case-role" data-i18n="portfolio.c4role">UX/UI Designer · Contract via Seger and BDGSA</span>
             <h3 style="font-size:1.05rem;" data-i18n="portfolio.c4title">Parking at shopping centers, from your phone</h3>
-            <p class="case-body-text" data-i18n="portfolio.c4desc">A self-service app for BAC Credomatic customers: a digital account linked to a vehicle sticker. I designed 12+ flows and 40+ screens and validated each one against the bank's requirements.</p>
             <div class="case-meta"><span>Figma</span><span>Prototyping</span><span>Banking</span></div>
             <div class="case-ds-row"><a href="case-compass-bac.html" class="case-ds-btn"><svg class="bi" aria-hidden="true"><use href="#i-box-arrow-up-right"/></svg> <span data-i18n="portfolio.c1caseBtn">Read the case study</span></a></div>
           </div>
@@ -1195,7 +1192,6 @@ strong.hl{ font-weight:600; }
             <span class="case-tag" data-i18n="portfolio.c5tag">Healthcare · Web &amp; Mobile</span>
             <span class="case-role" data-i18n="portfolio.c5role">Product Designer (UI/UX)</span>
             <h3 style="font-size:1.05rem;" data-i18n="portfolio.c5title">A hospital's know-how, in one place</h3>
-            <p class="case-body-text" data-i18n="portfolio.c5desc">Hospital staff across the U.S. relied on paper-based processes. I designed a web and mobile platform with reusable components, tested prototypes and a brand palette that stays easy to read.</p>
             <div class="case-meta"><span>Figma</span><span>Design System</span><span>Usability testing</span></div>
             <div class="case-ds-row"><a href="case-elemeno-health.html" class="case-ds-btn"><svg class="bi" aria-hidden="true"><use href="#i-box-arrow-up-right"/></svg> <span data-i18n="portfolio.c1caseBtn">Read the case study</span></a></div>
           </div>
@@ -1219,7 +1215,6 @@ strong.hl{ font-weight:600; }
             <span class="case-tag" data-i18n="portfolio.c6tag">Real estate · Website</span>
             <span class="case-role" data-i18n="portfolio.c6role">UX/UI &amp; Web Designer</span>
             <h3 style="font-size:1.05rem;" data-i18n="portfolio.c6title">Making modular construction easy to understand</h3>
-            <p class="case-body-text" data-i18n="portfolio.c6desc">A responsive website for MMY US, a sustainable modular construction company. I structured the process, benefits and projects so clients and investors grasp a complex offer quickly.</p>
             <div class="case-meta"><span>Figma</span><span>Photoshop</span><span>Illustrator</span></div>
             <div class="case-ds-row"><a href="case-mmy-us.html" class="case-ds-btn"><svg class="bi" aria-hidden="true"><use href="#i-box-arrow-up-right"/></svg> <span data-i18n="portfolio.c1caseBtn">Read the case study</span></a></div>
           </div>
@@ -1716,7 +1711,7 @@ strong.hl{ font-weight:600; }
       "portfolio.c6title": "Hacer fácil de entender la construcción modular",
       "portfolio.c6desc": "Un sitio responsive para MMY US, una empresa de construcción modular sostenible. Estructuré el proceso, los beneficios y los proyectos para que clientes e inversionistas entiendan rápido una oferta compleja.",
       "portfolio.c3desc": "Una propuesta de UX/UI para reestructurar la navegación del sitio de Banco Industrial, partiendo del sitio existente y afinada en sesiones de revisión con más de 20 personas cada una.",
-      "portfolio.c1dsBtn": "Ver el design system",
+      "portfolio.c1dsBtn": "Ver DS",
       "portfolio.c1dsNote": "Construido token por token junto al equipo de ingeniería, para que diseño y código nunca se desalineen.",
       "nav.experiences": "Experiencias",
       "experiences.eyebrow": "Experiencias digitales",
@@ -1864,7 +1859,7 @@ strong.hl{ font-weight:600; }
       "portfolio.c6title": "Making modular construction easy to understand",
       "portfolio.c6desc": "A responsive website for MMY US, a sustainable modular construction company. I structured the process, benefits and projects so clients and investors grasp a complex offer quickly.",
       "portfolio.c3desc": "A UX/UI proposal to restructure navigation on Banco Industrial's website, built on the existing site and refined in review sessions with more than 20 people each.",
-      "portfolio.c1dsBtn": "View the design system",
+      "portfolio.c1dsBtn": "View DS",
       "portfolio.c1dsNote": "Built token-by-token with the engineering team, so design and code never drift apart.",
       "nav.experiences": "Experiences",
       "experiences.eyebrow": "Digital experiences",
@@ -2677,8 +2672,7 @@ void main(){
       finA.style.opacity = ba.toFixed(3);
       finA.style.transform = `translate3d(0,${(-18 * (1 - ba)).toFixed(1)}px,0)`;
       finB.style.opacity = bb.toFixed(3);
-      const ctaOn = bb > .6;
-      if (finB.classList.contains('is-on') !== ctaOn) { finB.classList.toggle('is-on', ctaOn); const a = finB.querySelector('a'); if (a) a.tabIndex = ctaOn ? 0 : -1; }
+
       finB.style.transform = `translate3d(0,${(18 * (1 - bb)).toFixed(1)}px,0)`;
       copyB.setAttribute('aria-hidden', bb < .5 ? 'true' : 'false');
       cue.style.opacity = String(.65 * (1 - clamp(p / .18)));
