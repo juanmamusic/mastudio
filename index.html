@@ -956,6 +956,11 @@ strong.hl{ font-weight:600; }
 .dv-copy .hero-stat b{ font-size:0.85rem !important; font-weight:600; color:#fff; }
 .dv-copy .hero-stat span{ font-size:0.68rem !important; letter-spacing:0.06em; color:rgba(247,248,248,0.5); }
 @media (max-width:575.98px){ .dv-copy .hero-stat + .hero-stat::before{ margin:0 0.5rem; } .dv-copy .hero-stats{ row-gap:0.4rem; } }
+
+.dv-final-b{ display:flex; flex-direction:column; align-items:center; gap:1.4rem; }
+.dv-final-sub{ margin:0; font-size:clamp(1.5rem, 3.2vw, 2.6rem); font-weight:600; letter-spacing:-0.03em; color:rgba(247,248,248,0.9); line-height:1.1; }
+.dv-final-cta{ pointer-events:none; letter-spacing:normal; font-size:1rem; line-height:1.2; text-shadow:none; }
+.dv-final-b.is-on .dv-final-cta{ pointer-events:auto; }
 </style>
 </head>
 <body>
@@ -1048,8 +1053,11 @@ strong.hl{ font-weight:600; }
       </div>
     </div>
     <div class="dv-copy dv-copy-b" id="dvCopyB" aria-hidden="true">
-      <p class="dv-final dv-final-a" id="dvFinalA" data-i18n="hero.finalA">From <em>complex</em></p>
-      <p class="dv-final dv-final-b" id="dvFinalB" data-i18n="hero.finalB">to simple.</p>
+      <p class="dv-final dv-final-a" id="dvFinalA" data-i18n="hero.finalA">This is <em>clarity.</em></p>
+      <div class="dv-final dv-final-b" id="dvFinalB">
+        <p class="dv-final-sub" data-i18n="hero.finalB">Let's build yours.</p>
+        <a href="https://calendar.app.google/GWivwZbos5j8QxMU7" target="_blank" rel="noopener" class="btn-cta dv-final-cta" tabindex="-1"><svg class="bi" aria-hidden="true"><use href="#i-calendar-check"/></svg> <span data-i18n="hero.ctaPrimary">Book a call</span></a>
+      </div>
     </div>
 
     <div class="dv-cue" id="dvCue" aria-hidden="true"></div>
@@ -1649,8 +1657,8 @@ strong.hl{ font-weight:600; }
       "cta.availability": "Disponible para puestos remotos de tiempo completo como Product Designer y para proyectos selectos con clientes.",
       "hero.eyebrow": "Senior Product Designer · Sistemas de diseño · Prototipos con IA",
       "hero.title": "Hago simples los productos <em>complejos</em>.",
-      "hero.finalA": "De lo <em>complejo</em>",
-      "hero.finalB": "a lo simple.",
+      "hero.finalA": "Esto es <em>claridad.</em>",
+      "hero.finalB": "Construyamos la tuya.",
       "hero.lead": "Encuentro el punto exacto donde la complejidad de tu producto te está costando adopción, ventas o velocidad de equipo.",
       "hero.ctaPrimary": "Agendar una llamada",
       "hero.ctaSecondary": "Ver casos de estudio",
@@ -1797,8 +1805,8 @@ strong.hl{ font-weight:600; }
       "cta.availability": "Open to full-time remote Product Designer roles and select client projects.",
       "hero.eyebrow": "Senior Product Designer · Design Systems · AI Prototyping",
       "hero.title": "I make <em>complex</em> products simple.",
-      "hero.finalA": "From <em>complex</em>",
-      "hero.finalB": "to simple.",
+      "hero.finalA": "This is <em>clarity.</em>",
+      "hero.finalB": "Let's build yours.",
       "hero.lead": "I find the exact point where your product's complexity is costing you adoption, sales, or team speed.",
       "hero.ctaPrimary": "Book a call",
       "hero.ctaSecondary": "See case studies",
@@ -1952,7 +1960,7 @@ strong.hl{ font-weight:600; }
     pageTitleEl.textContent = dict['meta.title'].replace(/&amp;/g,'&');
     pageDescEl.setAttribute('content', dict['meta.description']);
     Object.entries(langButtons).forEach(([code, btn]) => btn.setAttribute('aria-pressed', code === lang ? 'true' : 'false'));
-    try{ localStorage.setItem('jm-site-lang', lang); }catch(e){}
+    try{ sessionStorage.setItem('jm-site-lang', lang); }catch(e){}
     if (typeof window.__rebuildManifesto === 'function') window.__rebuildManifesto();
     if (typeof window.__rebuildIdeaMachine === 'function') window.__rebuildIdeaMachine();
     if (typeof window.__afterLang === 'function') window.__afterLang();
@@ -1962,9 +1970,11 @@ strong.hl{ font-weight:600; }
     btn.addEventListener('click', () => applyLang(code));
   });
 
+  // Siempre abre en inglés; el idioma elegido solo dura la visita actual
   let initialLang = 'en';
   try{
-    const saved = localStorage.getItem('jm-site-lang');
+    localStorage.removeItem('jm-site-lang');
+    const saved = sessionStorage.getItem('jm-site-lang');
     if (saved === 'es' || saved === 'en') initialLang = saved;
   }catch(e){}
   applyLang(initialLang);
@@ -2667,6 +2677,8 @@ void main(){
       finA.style.opacity = ba.toFixed(3);
       finA.style.transform = `translate3d(0,${(-18 * (1 - ba)).toFixed(1)}px,0)`;
       finB.style.opacity = bb.toFixed(3);
+      const ctaOn = bb > .6;
+      if (finB.classList.contains('is-on') !== ctaOn) { finB.classList.toggle('is-on', ctaOn); const a = finB.querySelector('a'); if (a) a.tabIndex = ctaOn ? 0 : -1; }
       finB.style.transform = `translate3d(0,${(18 * (1 - bb)).toFixed(1)}px,0)`;
       copyB.setAttribute('aria-hidden', bb < .5 ? 'true' : 'false');
       cue.style.opacity = String(.65 * (1 - clamp(p / .18)));
