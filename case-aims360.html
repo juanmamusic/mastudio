@@ -37,6 +37,7 @@ p{ margin:0; }
 .btn:hover{ background:rgba(255,255,255,0.06); }
 .btn-primary{ background:var(--indigo); border-color:var(--indigo); color:#fff; }
 .btn-primary:hover{ background:#6d78e0; }
+.ds-tour{ width:100%; height:auto; aspect-ratio:1920/1074; display:block; border:1px solid var(--border); border-radius:var(--radius-md); background:#000; }
 .eyebrow{ font-family:var(--mono); font-size:0.76rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--indigo-bright); font-weight:500; }
 .hero{ padding:5rem 0 3rem; }
 .hero h1{ font-size:clamp(2rem, 4.4vw, 3.3rem); line-height:1.1; margin:0.9rem 0 1.2rem; max-width:22ch; }
@@ -141,9 +142,9 @@ footer{ border-top:1px solid var(--border); padding:1.5rem 0; color:var(--text-f
     <section class="block">
       <span class="eyebrow" data-i18n="ds.eyebrow">Design system</span>
       <h2 data-i18n="ds.title">Runway: design and code speaking the same language</h2>
-      <p data-i18n="ds.p">Components are documented in a format that both designers and AI tools can follow. Open the live documentation below.</p>
+      <p data-i18n="ds.p">Components are documented in a format that both designers and AI tools can follow. Watch a quick tour of the documentation.</p>
       <div class="ds-row">
-        <a class="btn btn-primary" href="aims360-design-system.html" target="_blank" rel="noopener" data-i18n="ds.btn">Open the design system ↗</a>
+        <video class="ds-tour" src="assets/aims-ds-tour.mp4" poster="assets/aims-ds-tour-poster.webp" controls muted playsinline preload="none" aria-label="Video tour of the Runway design system"></video>
       </div>
     </section>
   </div>
@@ -195,8 +196,7 @@ const I18N = {
     'do.3t': 'Runway, un sistema de diseño en HTML', 'do.3p': 'Estructuré los archivos de Figma en guías de componentes definidas, para que las herramientas de IA las lean con precisión y usen menos tokens. Hoy cubre el 15% de un ERP grande, con Figma como fuente de verdad.',
     'do.4t': 'Prototipado con IA', 'do.4p': 'Adopté Claude y Claude Code, con MCP y Skills propios, para convertir los diseños de Figma en prototipos interactivos en HTML. Ahora los stakeholders revisan las funciones nuevas usándolas, no leyendo pantallas estáticas.',
     'ds.eyebrow': 'Sistema de diseño', 'ds.title': 'Runway: diseño y código hablando el mismo idioma',
-    'ds.p': 'Los componentes están documentados en un formato que pueden seguir tanto diseñadores como herramientas de IA. Abre la documentación en vivo.',
-    'ds.btn': 'Abrir el sistema de diseño ↗',
+    'ds.p': 'Los componentes están documentados en un formato que pueden seguir tanto diseñadores como herramientas de IA. Mira un recorrido rápido por la documentación.',
     'sc.eyebrow': 'Pantallas', 'sc.title': 'Datos densos, fáciles de leer',
     'sc.1': 'Estilos: tabla de datos con vistas guardadas, filtros y acciones en lote.',
     'sc.2': 'Reporte Open to Sell, con un panel para configurar la salida.',
@@ -218,10 +218,10 @@ function applyLang(lang){
   document.title = d.metaTitle;
   document.documentElement.lang = lang;
   document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-  try{ localStorage.setItem('jm-site-lang', lang); }catch(e){}
+  try{ sessionStorage.setItem('jm-site-lang', lang); }catch(e){}
 }
 document.querySelectorAll('.lang-switch button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
-let saved = 'en'; try{ saved = localStorage.getItem('jm-site-lang') || 'en'; }catch(e){}
+let saved = 'en'; try{ saved = sessionStorage.getItem('jm-site-lang') || 'en'; }catch(e){}
 if (saved !== 'en') applyLang(saved);
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>

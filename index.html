@@ -478,7 +478,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .exp-slide{ position:absolute; inset:0; margin:0; opacity:0; transition:opacity 0.6s ease; }
 .exp-slide.is-active{ opacity:1; z-index:1; }
 .exp-slide video{ width:100%; height:100%; object-fit:cover; display:block; }
+.exp-cover{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; pointer-events:none; transition:opacity 0.6s ease; }
+.exp-slide.is-playing .exp-cover{ opacity:0; }
 .exp-slide figcaption{
+  z-index:2;
   position:absolute; left:0; right:0; bottom:0; padding:2.2rem 1rem 0.85rem;
   font-family:var(--font-mono); font-size:0.72rem; color:rgba(255,255,255,0.85); letter-spacing:0.02em;
   background:linear-gradient(to top, rgba(0,0,0,0.72), transparent);
@@ -513,14 +516,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   display:none; align-items:center; justify-content:center; padding:1.5rem;
 }
 .ds-overlay.is-open{ display:flex; }
-.ds-modal{ position:relative; width:100%; height:100%; max-width:1400px; display:flex; flex-direction:column; }
+.ds-modal{ position:relative; width:100%; max-width:1400px; display:flex; flex-direction:column; }
 .ds-modal-head{ display:flex; align-items:center; justify-content:space-between; padding-bottom:0.7rem; color:var(--text-soft); font-family:var(--font-mono); font-size:0.75rem; }
 .ds-close{
   background:none; border:1px solid var(--border); color:var(--text); border-radius:6px;
   width:34px; height:34px; font-size:1.1rem; line-height:1; cursor:pointer;
 }
 .ds-close:hover{ border-color:rgba(130,143,255,0.5); color:var(--indigo-bright); }
-.ds-modal iframe{ flex:1; width:100%; border:1px solid var(--border); border-radius:var(--radius-md); background:#fff; }
+.ds-video{ width:100%; height:auto; max-height:calc(100vh - 6rem); aspect-ratio:1920/1074; object-fit:contain; display:block; border:1px solid var(--border); border-radius:var(--radius-md); background:#000; }
 @media(max-width:700px){
   .ds-overlay{ padding:0; }
   .ds-modal{ max-width:100%; }
@@ -1258,6 +1261,7 @@ strong.hl{ font-weight:600; }
           <div class="exp-video-wrap exp-carousel" id="btlCarousel" aria-roledescription="carousel">
             <span class="exp-badge" data-i18n="experiences.btlBadge">Touch activations</span>
               <figure class="exp-slide is-active" data-label-brand="Walmart">
+                <img class="exp-cover" src="assets/experiences/walmart-cover.webp" alt="" width="1280" height="800" loading="lazy" decoding="async">
                 <video data-src="assets/experiences/walmart-ruleta.mp4" data-poster="assets/experiences/walmart-ruleta-poster.webp" muted playsinline preload="none" aria-label="Walmart prize wheel activation demo"></video>
                 <figcaption><b>Walmart</b> · <span data-i18n="experiences.btlRuleta">Prize wheel</span></figcaption>
               </figure>
@@ -1295,7 +1299,7 @@ strong.hl{ font-weight:600; }
       <span id="dsModalTitle" data-i18n="ds.modalTitle">AIMS360 · Design System</span>
       <button type="button" class="ds-close" id="dsClose" aria-label="Close" data-i18n-aria="ds.close">&times;</button>
     </div>
-    <iframe id="dsFrame" title="AIMS360 Design System" loading="lazy"></iframe>
+    <video id="dsVideo" class="ds-video" poster="assets/aims-ds-tour-poster.webp" muted playsinline controls loop preload="none" aria-label="Video tour of the AIMS360 design system"></video>
   </div>
 </div>
 
@@ -2148,23 +2152,26 @@ strong.hl{ font-weight:600; }
 
 
   // =====================================================
-  // F2. DESIGN SYSTEM MODAL — iframe embebido, carga diferida
+  // F2. DESIGN SYSTEM MODAL — video recorrido, carga diferida
   // =====================================================
   (function(){
     const dsOverlay = document.getElementById('dsOverlay');
     const dsOpenBtn = document.getElementById('openDesignSystem');
     const dsClose = document.getElementById('dsClose');
-    const dsFrame = document.getElementById('dsFrame');
-    if (!dsOverlay || !dsOpenBtn || !dsFrame) return;
-    const DS_SRC = 'aims360-design-system.html';
+    const dsVideo = document.getElementById('dsVideo');
+    if (!dsOverlay || !dsOpenBtn || !dsVideo) return;
+    const DS_SRC = 'assets/aims-ds-tour.mp4';
 
     function openDs(){
-      if (!dsFrame.getAttribute('src')) dsFrame.setAttribute('src', DS_SRC);
+      if (!dsVideo.getAttribute('src')) dsVideo.setAttribute('src', DS_SRC);
       dsOverlay.classList.add('is-open');
+      dsVideo.currentTime = 0;
+      const pr = dsVideo.play(); if (pr && pr.catch) pr.catch(() => {});
       document.documentElement.style.overflow = 'hidden';
       dsClose.focus();
     }
     function closeDs(){
+      dsVideo.pause();
       dsOverlay.classList.remove('is-open');
       document.documentElement.style.overflow = '';
       dsOpenBtn.focus();
@@ -2548,14 +2555,27 @@ void main(){
       if (!v.poster) v.poster = v.dataset.poster;
       if (!v.getAttribute('src')) { v.preload = eager ? 'auto' : 'metadata'; v.src = v.dataset.src; v.load(); }
     };
+    // Portada: en los juegos que la tienen, se muestra unos segundos antes de cada ciclo
+    const COVER_MS = 2500;
+    let coverT = 0;
     function play(v, restart){
       if (!v || REDUCED_MOTION) return;
       ensure(v, true);
+      const slide = v.closest('.exp-slide');
+      const cover = slide && slide.querySelector('.exp-cover');
+      const fromStart = restart || v.currentTime < 0.1;
       if (restart) { try { v.currentTime = 0; } catch (e) {} }
-      const p = v.play(); if (p && p.catch) p.catch(() => {});
+      clearTimeout(coverT); clearTimeout(fallback);
       lastT = -1; stuck = 0;
-      clearTimeout(fallback);                       // por si "ended" nunca llega
-      fallback = setTimeout(() => { if (inView && !hover) show(idx + 1); }, ((v.duration || 16) + 4) * 1000);
+      const go = () => {
+        if (vids[idx] !== v || !inView) return;
+        if (slide) slide.classList.add('is-playing');
+        const p = v.play(); if (p && p.catch) p.catch(() => {});
+        lastT = -1; stuck = 0;
+        fallback = setTimeout(() => { if (inView && !hover) show(idx + 1); }, ((v.duration || 16) + 4) * 1000);   // por si "ended" nunca llega
+      };
+      if (cover && fromStart) { slide.classList.remove('is-playing'); v.pause(); coverT = setTimeout(go, COVER_MS); }
+      else go();
     }
     function show(n){
       const prevV = vids[idx];
@@ -2577,7 +2597,7 @@ void main(){
     setInterval(() => {
       const v = vids[idx];
       if (!inView || !v || REDUCED_MOTION || document.hidden) return;
-      if (v.ended) return;
+      if (v.ended || v.paused) return;
       if (v.currentTime === lastT) {
         if (++stuck >= 3) { stuck = 0; const t = v.currentTime; v.load(); try { v.currentTime = t; } catch (e) {} v.play().catch(() => {}); }
       } else { stuck = 0; lastT = v.currentTime; }
@@ -2589,7 +2609,7 @@ void main(){
       new IntersectionObserver(es => {
         const was = inView; inView = es[0].isIntersecting;
         if (inView) { vids.forEach(v => { if (!v.poster) v.poster = v.dataset.poster; }); if (!was) play(vids[idx], false); }
-        else { vids[idx].pause(); clearTimeout(fallback); }
+        else { vids[idx].pause(); clearTimeout(fallback); clearTimeout(coverT); }
       }, { threshold: 0.25 }).observe(root);
     } else { inView = true; play(vids[0], true); }
   })();
