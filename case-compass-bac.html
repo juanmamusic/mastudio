@@ -231,5 +231,15 @@ let saved = 'en'; try{ saved = localStorage.getItem('jm-site-lang') || 'en'; }ca
 if (saved !== 'en') applyLang(saved);
 document.getElementById('year').textContent = new Date().getFullYear();
 </script>
+<script>
+/* CV según idioma: en español se descarga el PDF en español */
+(function(){
+  var EN = 'assets/Juan_Monroy_Senior_Product_Designer_CV.pdf', ES = 'assets/Juan_Monroy_Senior_Product_Designer_CV_ES.pdf';
+  var links = document.querySelectorAll('a[href="' + EN + '"]');
+  function sync(){ var es = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0; for (var i = 0; i < links.length; i++) links[i].setAttribute('href', es ? ES : EN); }
+  sync();
+  new MutationObserver(sync).observe(document.documentElement, { attributes:true, attributeFilter:['lang'] });
+})();
+</script>
 </body>
 </html>
